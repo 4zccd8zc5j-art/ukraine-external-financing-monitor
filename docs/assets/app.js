@@ -384,7 +384,7 @@
     tile("Official money coming in", C.official, "bar", money(k.official12_bn, true),
       k.official_share_of_gap_pct == null ? "" : "Equal to " + k.official_share_of_gap_pct.toFixed(0) + "% of the trade gap");
     tile("Private money flows", C.priv, "bar", money(k.private12_bn, true), "Everything that is neither trade nor official");
-    tile("Change in reserves", C.ink, "line", money(k.change12_bn, true), "The three numbers to the left, added up");
+    tile("Change in reserves", C.ink, "line", money(k.change12_bn, true), "Trade gap + official money + private flows");
     $("summary").textContent = "Latest month: " + k.summary;
     $("acct-check").textContent = " (largest gap in the current data: $" + data.accounting_check_max_gap_usd_mn.toFixed(0) + " million)";
   }
@@ -522,7 +522,7 @@
         return { name: w.label, color: color, kind: "line", endLabel: end,
           pts: w.k.map(function (k, i) { return [k, w[field][i]]; }),
           tipName: function (k) { return w.label + ", " + monthOf(w, k); },
-          endFmt: function (v) { return o.tick(v); },
+          endFmt: function (v) { return (o.end || o.tick)(v); },
           fmt: function (v, k) { return o.fmt(v, w, w.k.indexOf(k)); } };
       }
       var rows = [];
@@ -532,8 +532,10 @@
         if (va == null && vb == null) continue;
         rows.push([String(k), va == null ? "" : va.toFixed(1), vb == null ? "" : vb.toFixed(1)]);
       }
+      var lastI = -1;
+      B[field].forEach(function (v, i) { if (v != null) lastI = i; });
       card(root, {
-        title: title, meta: o.meta,
+        title: title, meta: o.meta.concat(["Latest observation: " + (lastI < 0 ? "n/a" : fmtMonth(B.months[lastI]) + " (month " + B.k[lastI] + " of the 2022 war)")]),
         chart: { aria: title + ", 2014 war compared with 2022 war by months since each began", height: 240,
           x: { kind: "num", min: -1, max: xMax, title: "Months since the war began" },
           y: { zero: o.zero, fmt: o.tick }, tipHead: function (k) { return k < 0 ? "Month before the war" : "Month " + k; },
@@ -554,11 +556,11 @@
       note: "End-of-month reserves divided by reserves at the end of the month before the war, times 100. Below 100 means reserves were lower than when the war started." });
     panel("CPI inflation", "cpi_yoy", { zero: true,
       meta: ["Units: percent, year over year", "Frequency: monthly", "Source: State Statistics Service of Ukraine"],
-      tick: function (v) { return v.toFixed(0) + "%"; }, fmt: function (v) { return pct(v); },
+      tick: function (v) { return v.toFixed(0) + "%"; }, end: pct, fmt: function (v) { return pct(v); },
       note: "As published, no rebasing." });
     panel("NBU key policy rate", "key_rate", { zero: true,
       meta: ["Units: percent per year", "Frequency: monthly (rate in force at month end)", "Source: National Bank of Ukraine"],
-      tick: function (v) { return v.toFixed(0) + "%"; }, fmt: function (v) { return pct(v); },
+      tick: function (v) { return v.toFixed(0) + "%"; }, end: pct, fmt: function (v) { return pct(v); },
       note: "The rate in force on the last day of each month." });
 
     // comparison sentence written from the data: both wars at the same number of months in

@@ -67,12 +67,13 @@ def fetch(url, tries=4):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             began = time.time()
-            with urllib.request.urlopen(req, timeout=60) as resp:
+            with urllib.request.urlopen(req, timeout=(20, 40, 60, 90)[attempt]) as resp:
                 payload = json.loads(resp.read().decode("utf-8"))
             print("  pulled %-70s %5.1fs" % (url.split("bank.gov.ua")[1][:70], time.time() - began), flush=True)
             return payload
         except Exception as exc:  # retry on any network or parse error
             last = exc
+            print("  retrying after attempt %d failed: %s" % (attempt + 1, exc), flush=True)
             time.sleep(3 * (attempt + 1))
     raise RuntimeError("request failed after %d tries: %s (%s)" % (tries, url, last))
 
