@@ -593,12 +593,13 @@
   function renderChecks(doc) {
     var table = $("checks-table");
     if (!doc || !doc.checks || !doc.checks.length) { table.appendChild(h("caption", { text: "No checks recorded yet." })); return; }
+    $("checks-note").textContent = "One observation from each series, compared by hand with the figure on the original publisher's own website. Checked on " + doc.checked_on + ".";
     buildTable(table,
-      [{ label: "Series" }, { label: "Observation" }, { label: "Dashboard", num: true }, { label: "Original source", num: true }, { label: "Result" }, { label: "Where it was checked" }, { label: "Checked" }],
+      [{ label: "Series" }, { label: "Observation" }, { label: "Dashboard" }, { label: "Original source" }, { label: "Result" }, { label: "Where it was checked" }, { label: "Note" }],
       doc.checks.map(function (c) {
         return [c.series, c.observation, c.dashboard, c.source,
-          h("span", { class: "pill " + (c.match ? "ok" : "fail"), text: c.match ? "✓ Match" : "✗ Differs" }),
-          h("a", { href: c.url, text: c.where }), c.checked_on || doc.checked_on];
+          h("span", { class: "pill " + (c.match ? "ok" : "fail"), text: c.match ? "\u2713 Match" : "\u2717 Differs" }),
+          h("a", { href: c.url, text: c.where }), c.note || ""];
       }));
   }
 

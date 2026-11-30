@@ -61,13 +61,16 @@ BOP_IDS = {
 
 # ---------------------------------------------------------------- helpers
 
-def fetch(url, tries=3):
+def fetch(url, tries=4):
     last = None
     for attempt in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(req, timeout=120) as resp:
-                return json.loads(resp.read().decode("utf-8"))
+            began = time.time()
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            print("  pulled %-70s %5.1fs" % (url.split("bank.gov.ua")[1][:70], time.time() - began), flush=True)
+            return payload
         except Exception as exc:  # retry on any network or parse error
             last = exc
             time.sleep(3 * (attempt + 1))

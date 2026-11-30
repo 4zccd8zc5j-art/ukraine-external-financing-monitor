@@ -1,0 +1,75 @@
+{
+  "checked_on": "November 30, 2026",
+  "checks": [
+    {
+      "series": "Hryvnia exchange rate",
+      "observation": "November 27, 2026",
+      "dashboard": "45.1064 UAH per USD",
+      "source": "45.1064 UAH per USD",
+      "match": true,
+      "where": "NBU, Official Exchange Rates page for that date",
+      "url": "https://bank.gov.ua/en/markets/exchangerates?date=2026-11-27&period=daily",
+      "note": "Exact match."
+    },
+    {
+      "series": "Official reserves",
+      "observation": "End of October 2026",
+      "dashboard": "$49,085.6 million ($49.1B)",
+      "source": "$49,075.8 million ($49.1B)",
+      "match": true,
+      "where": "NBU press release of November 5, 2026",
+      "url": "https://bank.gov.ua/en/news/all/mijnarodni-rezervi-zbilshilisya-do-491-mlrd-dol-ssha-za-pidsumkami-jovtnya",
+      "note": "Matches at the published $49.1 billion. The press release gives the preliminary figure; the feed carries the NBU's revised one, $9.8 million (0.02%) higher."
+    },
+    {
+      "series": "Goods and services balance",
+      "observation": "September 2026",
+      "dashboard": "−$6,978 million",
+      "source": "−$6,978 million",
+      "match": true,
+      "where": "NBU monthly balance of payments table (BOP_m_en.xlsx, sheet 1.1, published October 30, 2026)",
+      "url": "https://bank.gov.ua/en/statistic/sector-external",
+      "note": "Exact match."
+    },
+    {
+      "series": "Official money coming in",
+      "observation": "September 2026",
+      "dashboard": "$4,973 million = 4,231 transfers + 996 net borrowing − 254 IMF",
+      "source": "Net borrowing 996 and IMF loans −254 match. Total secondary income 5,095 matches.",
+      "match": true,
+      "where": "NBU monthly balance of payments table (BOP_m_en.xlsx, sheet 1.1)",
+      "url": "https://bank.gov.ua/en/statistic/sector-external",
+      "note": "Two of the three parts match exactly. The monthly table publishes total transfers (5,095) but not the government's share (4,231), which is only in the feed; the feed's shares add up to the published total."
+    },
+    {
+      "series": "Private money flows",
+      "observation": "September 2026",
+      "dashboard": "$1,130 million",
+      "source": "$1,130 million, rebuilt from the published lines",
+      "match": true,
+      "where": "NBU monthly balance of payments table (BOP_m_en.xlsx, sheet 1.1)",
+      "url": "https://bank.gov.ua/en/statistic/sector-external",
+      "note": "Primary income −70, capital account 31, financial account −1,301 and reserve assets −875 all match. The private share of transfers (864) rests on the same feed-only split as the row above."
+    },
+    {
+      "series": "NBU key policy rate",
+      "observation": "From October 30, 2026",
+      "dashboard": "16.5%",
+      "source": "16.5%",
+      "match": true,
+      "where": "NBU, Key Policy Rate page",
+      "url": "https://bank.gov.ua/en/monetary/archive-rish",
+      "note": "Exact match, including the date the rate took effect."
+    },
+    {
+      "series": "CPI inflation",
+      "observation": "September 2026",
+      "dashboard": "10.0% year over year",
+      "source": "110.0 (same month of the previous year = 100)",
+      "match": true,
+      "where": "State Statistics Service of Ukraine, Data Bank, consumer price indices",
+      "url": "https://stat.gov.ua/en",
+      "note": "Exact match. August 2026 also matches (108.1 against 8.1%)."
+    }
+  ]
+}
