@@ -1,0 +1,17 @@
+name: Feed test
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request the NBU open data feed from a GitHub server
+        run: |
+          UA="ukraine-external-financing-monitor (class project; github.com/4zccd8zc5j-art)"
+          for u in \
+            "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=USD&date=20261127&json" \
+            "https://bank.gov.ua/NBUStatService/v1/statdirectory/res?date=202611&json" \
+            "https://bank.gov.ua/NBU_Exchange/exchange_site?start=20261120&end=20261127&valcode=usd&sort=exchangedate&order=asc&json" \
+            "https://bank.gov.ua/NBUStatService/v1/statdirectory/balanceofpayments?period=m&id_api=G_S&date=202610&json"; do
+            code=$(curl -sS -m 60 -A "$UA" -o out.txt -w "%{http_code}" "$u" || true)
+            echo "HTTP $code  $u"; head -c 200 out.txt; echo; echo
+          done
