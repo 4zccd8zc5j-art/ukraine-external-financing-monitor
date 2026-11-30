@@ -1,0 +1,2 @@
+refresh_utc,status,trigger,run_id,exchange_rate_latest,reserves_latest,balance_of_payments_latest,inflation_latest,key_rate_latest,new_data,seconds,message
+2026-11-30T12:15:38Z,success,workflow_dispatch,46416862120,2026-11-30,2026-10,2026-09,2026-10,2026-11-30,no new data,120.4,all series retrieved
