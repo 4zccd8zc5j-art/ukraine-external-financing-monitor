@@ -16,10 +16,8 @@ concurrency:
 
 jobs:
   refresh:
+    name: Pull the data
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
 
@@ -51,7 +49,25 @@ jobs:
         with:
           path: docs
 
+  publish:
+    name: Publish the page
+    needs: refresh
+    if: ${{ always() && needs.refresh.result != 'cancelled' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
       - name: Publish the page
         id: deploy
-        if: always()
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before a second try
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+
+      - name: Publish the page (second try)
+        id: retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5

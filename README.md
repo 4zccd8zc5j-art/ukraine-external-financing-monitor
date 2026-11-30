@@ -64,7 +64,7 @@ The refresh job checks this identity for every month since 2019 and fails if it 
 2. checks the accounting identity and that the exchange rate is not stale;
 3. rewrites `docs/data/data.json` and the CSV files;
 4. adds a row to `docs/data/refresh_log.csv` (time, result, what started it, the latest observation in each series, and whether anything new arrived);
-5. republishes the page.
+5. republishes the page (a second job, which tries twice if GitHub's page service is slow to see the new files).
 
 If a pull fails, the data files are left as they were, the failure is logged, and the page keeps showing the last good data. The page shows the time of the last successful refresh separately from each series' latest observation date.
 
