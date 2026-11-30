@@ -4,7 +4,7 @@
 
   var NS = "http://www.w3.org/2000/svg";
   var REPO = "https://github.com/4zccd8zc5j-art/ukraine-external-financing-monitor";
-  var SCHEDULE_TEXT = "every day at 16:37 UTC";
+  var SCHEDULE_TEXT = "every day at 16:37 UTC, and again at 19:37 and 22:37 in case GitHub skips a run";
   var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var MONTH_MS = 30.4375 * 864e5;
   var C = {

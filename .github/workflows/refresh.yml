@@ -3,6 +3,8 @@ name: Refresh data and publish
 on:
   schedule:
     - cron: "37 16 * * *"   # every day at 16:37 UTC
+    - cron: "37 19 * * *"   # GitHub drops scheduled runs under load, so try again
+    - cron: "37 22 * * *"   # and once more, to keep the page from going stale
   workflow_dispatch:         # lets the refresh be started by hand
 
 permissions:

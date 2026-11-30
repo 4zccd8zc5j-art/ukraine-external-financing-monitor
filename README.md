@@ -58,7 +58,7 @@ The refresh job checks this identity for every month since 2019 and fails if it 
 
 ## How the refresh works
 
-`.github/workflows/refresh.yml` runs on GitHub's servers every day at 16:37 UTC, and can also be started by hand. Each run:
+`.github/workflows/refresh.yml` runs on GitHub's servers every day at 16:37 UTC, and again at 19:37 and 22:37 in case GitHub skips a run. It can also be started by hand. Each run:
 
 1. runs `scripts/refresh.py`, which pulls every series again from the NBU;
 2. checks the accounting identity and that the exchange rate is not stale;
