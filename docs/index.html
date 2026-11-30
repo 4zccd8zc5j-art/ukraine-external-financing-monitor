@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ukraine External Financing Monitor</title>
+<meta name="description" content="Who is paying for Ukraine's trade gap, and how long would reserves last if that money slowed? A daily-refreshed dashboard built on National Bank of Ukraine open data.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="viz-root" id="app">
+
+  <header class="page-head">
+    <p class="eyebrow">Ukraine External Financing Monitor</p>
+    <h1>Who is paying for Ukraine's trade gap, and how long would reserves last if that money slowed?</h1>
+    <p class="lede">Ukraine imports far more than it exports, yet its reserves have held up through the war.
+      This page tracks the money that fills the gap, using the National Bank of Ukraine's own data.
+      It refreshes itself every day.</p>
+    <div class="status" id="status" aria-live="polite">Loading data…</div>
+  </header>
+
+  <section aria-labelledby="h-headline">
+    <h2 id="h-headline">The last 12 months in five numbers</h2>
+    <p class="section-note" id="kpi-window"></p>
+    <div class="kpi-grid" id="kpis"></div>
+    <p class="summary" id="summary"></p>
+  </section>
+
+  <section aria-labelledby="h-s1">
+    <h2 id="h-s1">Section 1. The indicators, 2019 to the latest data</h2>
+    <p class="section-note">The sample starts in January 2019, three years before the full-scale invasion, so the
+      pre-war pattern is visible next to the wartime one. Hover or tap any chart for exact values. Every chart has a data table underneath it.</p>
+    <div class="chart-stack" id="section1"></div>
+  </section>
+
+  <section aria-labelledby="h-s2">
+    <h2 id="h-s2">Section 2. Two wars, lined up by months since each one started</h2>
+    <p class="section-note">Month 0 is February 2014 for the first war and February 2022 for the full-scale invasion.
+      The exchange rate and reserves are rebased so the month before each war equals 100. Inflation and the policy rate are shown as published.</p>
+    <p class="summary" id="wars-summary"></p>
+    <div class="legend" id="wars-legend"></div>
+    <div class="chart-grid" id="section2"></div>
+  </section>
+
+  <section aria-labelledby="h-sources">
+    <h2 id="h-sources">Indicators and sources</h2>
+    <p class="section-note">Seven indicators. All are retrieved from the National Bank of Ukraine's open data API. Each is labelled with the institution that originally publishes it.</p>
+    <div class="table-wrap"><table id="sources-table"></table></div>
+  </section>
+
+  <section aria-labelledby="h-checks">
+    <h2 id="h-checks">Source checks</h2>
+    <p class="section-note">One observation from each series, compared by hand with the figure on the original publisher's own website.</p>
+    <div class="table-wrap"><table id="checks-table"></table></div>
+  </section>
+
+  <section aria-labelledby="h-refresh">
+    <h2 id="h-refresh">Refresh log</h2>
+    <p class="section-note" id="refresh-note"></p>
+    <div class="table-wrap"><table id="log-table"></table></div>
+  </section>
+
+  <section aria-labelledby="h-download">
+    <h2 id="h-download">Download the data</h2>
+    <ul class="downloads">
+      <li><a href="data/ukraine_monthly_indicators.csv" download>ukraine_monthly_indicators.csv</a> — one row per month from January 2010: reserves, the trade gap, each part of official money in, private flows, the change in reserves, inflation, the policy rate and the exchange rate.</li>
+      <li><a href="data/ukraine_daily_exchange_rate.csv" download>ukraine_daily_exchange_rate.csv</a> — the official hryvnia per US dollar rate for every day from January 2010.</li>
+      <li><a href="data/two_wars_comparison.csv" download>two_wars_comparison.csv</a> — the Section 2 comparison, by months since each war started.</li>
+      <li><a href="data/refresh_log.csv" download>refresh_log.csv</a> — every refresh attempt.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-method">
+    <h2 id="h-method">How to read this page</h2>
+    <ul class="notes">
+      <li><strong>The accounting.</strong> Each month, the trade gap plus official money in plus private money flows equals the change in reserves recorded in the balance of payments. The page checks this on every refresh<span id="acct-check"></span>.</li>
+      <li><strong>Months of reserves.</strong> Latest reserves divided by the average monthly goods and services gap of the last 12 months. It is a simple what-if that sets official money and private flows to zero. It is not a forecast.</li>
+      <li><strong>What this page does not show.</strong> It describes how the numbers moved together. It does not show that the official money caused the hryvnia or reserves to hold. Capital controls, interest rates, central bank intervention and export receipts all matter and are not separated here.</li>
+      <li><strong>Data caveats.</strong> Monthly balance of payments figures are preliminary and get revised. The change in reserves in the balance of payments excludes valuation changes, so it differs from the change in the reserve stock. Wartime statistics exclude some occupied territories.</li>
+    </ul>
+    <p class="foot">Built as a class project for an international finance course. Code, data and method:
+      <a href="https://github.com/4zccd8zc5j-art/ukraine-external-financing-monitor">github.com/4zccd8zc5j-art/ukraine-external-financing-monitor</a>.</p>
+  </section>
+
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+name: Refresh data and publish
+
+on:
+  schedule:
+    - cron: "37 16 * * *"   # every day at 16:37 UTC
+  workflow_dispatch:         # lets the refresh be started by hand
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: refresh-and-publish
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Pull every series from the NBU and rebuild the data files
+        run: python scripts/refresh.py
+
+      - name: Save the refreshed data and the refresh log to the repository
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          git diff --cached --quiet || git commit -m "Data refresh $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push || (git pull --rebase && git push)
+
+      - name: Print the refresh log
+        if: always()
+        run: cat docs/data/refresh_log.csv
+
+      - uses: actions/configure-pages@v6
+        if: always()
+
+      - uses: actions/upload-pages-artifact@v5
+        if: always()
+        with:
+          path: docs
+
+      - name: Publish the page
+        id: deploy
+        if: always()
+        uses: actions/deploy-pages@v5
