@@ -25,3 +25,4 @@ refresh_utc,status,trigger,run_id,exchange_rate_latest,reserves_latest,balance_o
 2026-12-08T07:51:59Z,success,schedule,48014312823,2026-12-08,2026-11,2026-10,2026-10,2026-12-08,no new data,5.2,all series retrieved
 2026-12-09T02:04:42Z,failed,schedule,48210063893,,,,,,,35.0,request failed after 4 tries: https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=m&id_api=prices_price_cpi_&mcrd081=Total&tzep=PCCM_&json (HTTP Error 503: Service Unavailable)
 2026-12-09T04:18:39Z,success,schedule,48227481354,2026-12-09,2026-11,2026-10,2026-10,2026-12-09,Hryvnia exchange rate to 2026-12-09; NBU key policy rate to 2026-12-09,32.0,all series retrieved
+2026-12-09T07:06:44Z,success,schedule,48249197725,2026-12-09,2026-11,2026-10,2026-10,2026-12-09,no new data,5.2,all series retrieved
