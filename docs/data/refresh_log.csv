@@ -29,3 +29,4 @@ refresh_utc,status,trigger,run_id,exchange_rate_latest,reserves_latest,balance_o
 2026-12-10T06:24:40Z,success,schedule,48487097129,2026-12-10,2026-11,2026-10,2026-11,2026-12-10,Hryvnia exchange rate to 2026-12-10; NBU key policy rate to 2026-12-10; CPI inflation to 2026-11,208.4,all series retrieved
 2026-12-10T08:35:04Z,success,schedule,48505959219,2026-12-10,2026-11,2026-10,2026-11,2026-12-10,no new data,5.0,all series retrieved
 2026-12-10T10:47:23Z,success,schedule,48528619349,2026-12-10,2026-11,2026-10,2026-11,2026-12-10,no new data,5.0,all series retrieved
+2026-12-11T08:11:23Z,success,schedule,48742597807,2026-12-11,2026-11,2026-10,2026-11,2026-12-11,Hryvnia exchange rate to 2026-12-11; NBU key policy rate to 2026-12-11,6.0,all series retrieved
