@@ -87,3 +87,4 @@ refresh_utc,status,trigger,run_id,exchange_rate_latest,reserves_latest,balance_o
 2026-12-29T02:36:01Z,success,schedule,52434294795,2026-12-29,2026-11,2026-10,2026-11,2026-12-29,no new data,30.2,all series retrieved
 2026-12-29T04:24:28Z,success,schedule,52448379710,2026-12-29,2026-11,2026-10,2026-11,2026-12-29,no new data,5.4,all series retrieved
 2026-12-29T22:21:31Z,success,schedule,52626430982,2026-12-29,2026-11,2026-10,2026-11,2026-12-30,NBU key policy rate to 2026-12-30,7.2,all series retrieved
+2026-12-30T00:57:43Z,failed,schedule,52650289050,,,,,,,30.2,request failed after 4 tries: https://bank.gov.ua/NBU_Exchange/exchange_site?start=20100101&end=20261230&valcode=usd&sort=exchangedate&order=asc&json (HTTP Error 403: Forbidden)
