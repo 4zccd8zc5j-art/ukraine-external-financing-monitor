@@ -91,3 +91,4 @@ refresh_utc,status,trigger,run_id,exchange_rate_latest,reserves_latest,balance_o
 2026-12-30T02:59:00Z,failed,schedule,52667142082,,,,,,,55.4,request failed after 4 tries: https://bank.gov.ua/NBUStatService/v1/statdirectory/balanceofpayments?period=m&id_api=Pr_income&json (HTTP Error 503: Service Unavailable)
 2026-12-30T22:24:28Z,success,schedule,52852494072,2026-12-30,2026-11,2026-10,2026-11,2026-12-31,Hryvnia exchange rate to 2026-12-30; NBU key policy rate to 2026-12-31,7.2,all series retrieved
 2026-12-31T00:39:13Z,success,schedule,52872143162,2026-12-31,2026-11,2026-10,2026-11,2026-12-31,Hryvnia exchange rate to 2026-12-31,4.2,all series retrieved
+2026-12-31T03:03:15Z,success,schedule,52890843831,2026-12-31,2026-11,2026-10,2026-11,2026-12-31,no new data,27.7,all series retrieved
